@@ -1,0 +1,30 @@
+import { useEffect, useState } from "react";
+
+export default function CountdownApp() {
+  const targetDate = new Date("2026-09-09T00:00:00");
+  const [daysLeft, setDaysLeft] = useState(0);
+
+  useEffect(() => {
+    const updateCountdown = () => {
+      const now = new Date();
+      const diff = targetDate - now;
+      const days = Math.ceil(diff / (1000 * 60 * 60 * 24));
+      setDaysLeft(days);
+    };
+
+    updateCountdown();
+    const interval = setInterval(updateCountdown, 1000 * 60 * 60);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <div className="flex items-center justify-center h-screen bg-gray-100">
+      <div className="bg-white shadow-xl rounded-2xl p-10 text-center">
+        <h1 className="text-3xl font-bold mb-4">Odpočet do 9. 9. 2026</h1>
+        <p className="text-6xl font-semibold text-blue-600">{daysLeft}</p>
+        <p className="text-gray-500 mt-2">dní zbývá</p>
+      </div>
+    </div>
+  );
+}
